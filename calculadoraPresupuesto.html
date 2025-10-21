@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Presupuesto - Impermeabilización</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .budget-calculator {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: var(--light);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .calculator-header h2 {
+            color: var(--primary);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .calculator-header p {
+            color: var(--dark);
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .calculator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .calculator-form {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .calculator-results {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .btn-calculate {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn-calculate:hover {
+            background-color: #2980b9;
+        }
+        
+        .results-summary {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .results-summary h3 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .total-price {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 15px 0;
+        }
+        
+        .price-breakdown {
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .breakdown-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .disclaimer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #7f8c8d;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="budget-calculator">
+        <div class="calculator-header">
+            <h2>Calcula tu Presupuesto de Impermeabilización</h2>
+            <p>Obtén una estimación instantánea del costo para proteger tu hogar o negocio contra filtraciones y humedades</p>
+        </div>
+        
+        <div class="calculator-container">
+            <div class="calculator-form">
+                <div class="form-group">
+                    <label for="surface-type">Tipo de Superficie</label>
+                    <select id="surface-type">
+                        <option value="roof">Techo/Cubierta</option>
+                        <option value="terrace">Terraza/Balcon</option>
+                        <option value="wall">Pared Exterior</option>
+                        <option value="basement">Sótano/Cimiento</option>
+                        <option value="bathroom">Baño/Cocina</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="surface-area">Área a Impermeabilizar (m²)</label>
+                    <input type="number" id="surface-area" min="1" max="1000" value="0" placeholder="Introduce el área en metros cuadrados">
+                </div>
+                
+                <div class="form-group">
+                    <label for="material-type">Tipo de Material</label>
+                    <select id="material-type">
+                        <option value="basic">Impermeabilizante Básico</option>
+                        <option value="standard" selected>Impermeabilizante Estándar</option>
+                        <option value="premium">Impermeabilizante Premium</option>
+                        <option value="elastomeric">Impermeabilizante Elastomérico</option>
+                        <option value="polyurethane">Poliuretano Líquido</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="current-condition">Estado Actual</label>
+                    <select id="current-condition">
+                        <option value="good">Buen estado (solo mantenimiento)</option>
+                        <option value="regular" selected>Estado regular (algunas grietas)</option>
+                        <option value="bad">Mal estado (filtraciones activas)</option>
+                    </select>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="include-labor" checked>
+                    <label for="include-labor">Incluir mano de obra profesional</label>
+                </div>
+                
+                <button class="btn-calculate" id="calculate-btn">Calcular Presupuesto</button>
+            </div>
+            
+            <div class="calculator-results">
+                <div class="results-summary">
+                    <h3>Tu Presupuesto Estimado</h3>
+                    <div class="total-price" id="total-price">$ 0,00</div>
+                    <p>Precio aproximado para tu proyecto</p>
+                </div>
+                
+                <div class="price-breakdown">
+                    <div class="breakdown-item">
+                        <span>Materiales:</span>
+                        <span id="materials-cost">$ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Mano de obra:</span>
+                        <span id="labor-cost">$ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Preparación de superficie:</span>
+                        <span id="preparation-cost">$ 0,00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Total estimado:</span>
+                        <span id="final-total">$ 0,00</span>
+                    </div>
+                </div>
+                
+                <div class="disclaimer">
+                    <p>* Este es un presupuesto estimado. Para un cálculo exacto, contacta con nuestros especialistas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculate-btn');
+            const totalPriceElement = document.getElementById('total-price');
+            const materialsCostElement = document.getElementById('materials-cost');
+            const laborCostElement = document.getElementById('labor-cost');
+            const preparationCostElement = document.getElementById('preparation-cost');
+            const finalTotalElement = document.getElementById('final-total');
+            
+            // Precios base por m² para cada tipo de material
+            const materialPrices = {
+                basic: 2,
+                standard: 4,
+                premium: 8,
+                elastomeric: 12,
+                polyurethane: 16
+            };
+            
+            // Factores de costo según el estado de la superficie
+            const conditionFactors = {
+                good: 1.0,
+                regular: 1.2,
+                bad: 1.5
+            };
+            
+            // Costo de mano de obra por m²
+            const laborCostPerM2 = 2;
+            
+            // Costo de preparación según el estado
+            const preparationCosts = {
+                good: 2,
+                regular: 4,
+                bad: 8
+            };
+            
+            calculateBtn.addEventListener('click', function() {
+                // Obtener valores del formulario
+                const surfaceArea = parseFloat(document.getElementById('surface-area').value) || 0;
+                const materialType = document.getElementById('material-type').value;
+                const currentCondition = document.getElementById('current-condition').value;
+                const includeLabor = document.getElementById('include-labor').checked;
+                
+                // Validar área
+                if (surfaceArea <= 0) {
+                    alert("Por favor, introduce un área válida mayor que 0");
+                    return;
+                }
+                
+                // Calcular costos
+                const materialCost = surfaceArea * materialPrices[materialType] * conditionFactors[currentCondition];
+                const preparationCost = surfaceArea * preparationCosts[currentCondition];
+                const laborCost = includeLabor ? surfaceArea * laborCostPerM2 : 0;
+                
+                const totalCost = materialCost + preparationCost + laborCost;
+                
+                // Actualizar la interfaz
+                materialsCostElement.textContent = `$ ${materialCost.toFixed(2)}`;
+                preparationCostElement.textContent = `$ ${preparationCost.toFixed(2)}`;
+                laborCostElement.textContent = `$ ${laborCost.toFixed(2)}`;
+                finalTotalElement.textContent = `$ ${totalCost.toFixed(2)}`;
+                totalPriceElement.textContent = `$ ${totalCost.toFixed(2)}`;
+            });
+            
+            // Calcular automáticamente al cargar la página
+            calculateBtn.click();
+        });
+    </script>
+</body>
+</html>

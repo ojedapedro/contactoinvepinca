@@ -1,0 +1,52 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background-color: #f8f9fa;
+  color: #2c3e50;
+}
+
+header {
+  background: #3498db;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.contacto {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.btn-whatsform {
+  display: inline-block;
+  background-color: #25D366;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.btn-whatsform:hover {
+  background-color: #1ebe5d;
+}
+
+.calculadora h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+footer {
+  text-align: center;
+  background: #2c3e50;
+  color: white;
+  padding: 20px 0;
+  margin-top: 40px;
+}
